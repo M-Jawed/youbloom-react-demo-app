@@ -2,16 +2,19 @@
 
 import Link from "next/link";
 import { Button } from "../ui/button";
-import { Home, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, LogOut } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { cn } from "cn";
 import ThemeButton from "../theme-button";
+import { useAuth } from "@/context/auth-context";
 
 const NavItems = () => {
   const path = usePathname();
+  const { isAuthenticated, isHydrated, logout } = useAuth();
+
   return (
-    <nav className="mx-auto flex justify-between items-center rounded-full border h-12 max-w-3xl border-black/10 bg-secondary/70 px-3 shadow-sm backdrop-blur-md">
-      <div className="">
+    <nav className="mx-auto flex h-12 max-w-3xl items-center justify-between rounded-full border border-border bg-secondary/70 px-2 shadow-sm backdrop-blur-md sm:px-3">
+      <div className="flex items-center gap-1">
         <Button variant={"ghost"} asChild>
           <Link
             href={"/"}
@@ -35,14 +38,23 @@ const NavItems = () => {
           </Link>
         </Button>
       </div>
-      <div className="px-3">
+      <div className="flex items-center gap-2 sm:px-2">
         <ThemeButton />
-        <Button asChild className="bg-primary ml-3  ">
-          <Link href={"/sign-in"}>
-            {" "}
-            Sign In <ArrowUpRight />{" "}
-          </Link>
-        </Button>
+        {isHydrated && isAuthenticated ? (
+          <Button
+            type="button"
+            variant="outline"
+            onClick={logout}
+          >
+            Sign Out <LogOut />
+          </Button>
+        ) : (
+          <Button asChild className="bg-primary">
+            <Link href={"/sign-in"}>
+              Sign In <ArrowUpRight />
+            </Link>
+          </Button>
+        )}
       </div>
     </nav>
   );

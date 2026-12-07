@@ -2,19 +2,19 @@ import Image from "next/image";
 
 const Footer = () => {
   return (
-    <footer className="mt-auto w-full bg-accent px-5 border">
-      <div className="flex items-center justify-between w-[80%] mx-auto py-3">
-        <div>
+    <footer className="mt-auto w-full border-t bg-accent px-4 sm:px-6">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2 py-4 text-center text-xs text-muted-foreground sm:flex-row sm:text-sm md:w-[80%]">
+        <div className="flex items-center gap-2">
           <Image
-            src={"/images/logo.jpg"}
+            src="/images/logo.jpg"
             alt="Logo of youbloom"
-            width={40}
-            height={40}
+            width={36}
+            height={36}
             className="rounded-lg"
           />
         </div>
-        <p className="text-muted-foreground">Built by Jawed</p>
-        <p className="text-muted-foreground">© Jawed. All Rights Reserved</p>
+        <p>Built by Jawed</p>
+        <p>© Jawed. All Rights Reserved</p>
       </div>
     </footer>
   );
